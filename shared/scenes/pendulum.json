@@ -1,0 +1,148 @@
+[
+  {
+    "id": "pend-mass",
+    "kind": "motion",
+    "title": "轻球和重球",
+    "edges": [
+      "e3",
+      "e4"
+    ],
+    "prompt": "两个摆长相同、质量差 10 倍的摆球一起放手。数一数，谁摆得更快？",
+    "takeaway": "一样快：单摆的周期与摆球质量无关。重球受的重力大，但惯性也大，加速度不变。",
+    "spec": {
+      "world": [
+        30,
+        14
+      ],
+      "T": 6,
+      "ground": false,
+      "bodies": [
+        {
+          "label": "50 g",
+          "color": "#2F5BEA",
+          "r": 7,
+          "path": {
+            "t": "swing",
+            "px": 9,
+            "py": 13,
+            "L": 1,
+            "len": 10,
+            "g": 9.8,
+            "amp": 14
+          }
+        },
+        {
+          "label": "500 g",
+          "color": "#FF5B24",
+          "r": 15,
+          "path": {
+            "t": "swing",
+            "px": 21,
+            "py": 13,
+            "L": 1,
+            "len": 10,
+            "g": 9.8,
+            "amp": 14
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "pend-length",
+    "kind": "motion",
+    "title": "短摆和长摆",
+    "edges": [
+      "e1",
+      "e5"
+    ],
+    "prompt": "长摆的摆长是短摆的 4 倍。短摆摆完几次，长摆摆完 1 次？",
+    "takeaway": "短摆摆 2 次，长摆摆 1 次：摆长 4 倍，周期 2 倍（T ∝ √L）。摆长 1 m 的单摆周期约 2 s，这就是秒摆。",
+    "spec": {
+      "world": [
+        30,
+        14
+      ],
+      "T": 4,
+      "ground": false,
+      "bodies": [
+        {
+          "label": "L = 0.25 m",
+          "color": "#2F5BEA",
+          "r": 10,
+          "path": {
+            "t": "swing",
+            "px": 9,
+            "py": 13,
+            "L": 0.25,
+            "len": 2.5,
+            "g": 9.8,
+            "amp": 10
+          }
+        },
+        {
+          "label": "L = 1 m",
+          "color": "#FF5B24",
+          "r": 10,
+          "path": {
+            "t": "swing",
+            "px": 21,
+            "py": 13,
+            "L": 1,
+            "len": 10,
+            "g": 9.8,
+            "amp": 10
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "pend-gravity",
+    "kind": "motion",
+    "title": "地球和月球",
+    "edges": [
+      "e2"
+    ],
+    "prompt": "同一个单摆搬到月球上（重力只有地球的 1/6），摆动会变快还是变慢？",
+    "takeaway": "变慢：重力加速度越小，周期越长。月球上周期约 5 s，地球上约 2 s（T = 2π√(L/g)）。",
+    "spec": {
+      "world": [
+        30,
+        14
+      ],
+      "T": 6,
+      "ground": false,
+      "bodies": [
+        {
+          "label": "地球 g = 9.8",
+          "color": "#2F5BEA",
+          "r": 10,
+          "path": {
+            "t": "swing",
+            "px": 9,
+            "py": 13,
+            "L": 1,
+            "len": 10,
+            "g": 9.8,
+            "amp": 10
+          }
+        },
+        {
+          "label": "月球 g = 1.6",
+          "color": "#FF5B24",
+          "r": 10,
+          "path": {
+            "t": "swing",
+            "px": 21,
+            "py": 13,
+            "L": 1,
+            "len": 10,
+            "g": 1.6,
+            "amp": 10
+          }
+        }
+      ]
+    }
+  }
+]

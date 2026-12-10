@@ -1,0 +1,208 @@
+{
+  "summary": "二次函数 y = ax² + bx + c 的图像是抛物线：a 决定开口方向和宽窄，顶点横坐标是 −b/2a，判别式 Δ = b² − 4ac 决定与 x 轴有几个交点。",
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "concept",
+      "label": "抛物线",
+      "text": "y = ax² + bx + c（a ≠ 0）的图像",
+      "level": "core"
+    },
+    {
+      "id": "n2",
+      "kind": "concept",
+      "label": "开口与宽窄",
+      "text": "a 的正负决定开口方向，a 的绝对值决定宽窄",
+      "level": "core"
+    },
+    {
+      "id": "n3",
+      "kind": "concept",
+      "label": "顶点",
+      "text": "抛物线的最高点或最低点，横坐标是 −b/(2a)",
+      "level": "core"
+    },
+    {
+      "id": "n4",
+      "kind": "rule",
+      "label": "判别式",
+      "text": "Δ = b² − 4ac，决定图像与 x 轴的交点个数",
+      "level": "core"
+    },
+    {
+      "id": "n5",
+      "kind": "concept",
+      "label": "对称轴",
+      "text": "直线 x = −b/(2a)，抛物线关于它对称",
+      "level": "minor"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n2",
+      "to": "n1",
+      "rel": "property",
+      "text": "a 大于 0 时开口向上，a 小于 0 时开口向下，a 的绝对值越大开口越窄",
+      "level": "core"
+    },
+    {
+      "id": "e2",
+      "from": "n3",
+      "to": "n1",
+      "rel": "property",
+      "text": "顶点的横坐标是 −b/(2a)，a 大于 0 时顶点是最低点，a 小于 0 时顶点是最高点",
+      "level": "core"
+    },
+    {
+      "id": "e3",
+      "from": "n4",
+      "to": "n1",
+      "rel": "implies",
+      "text": "Δ 大于 0 时与 x 轴有两个交点，Δ 等于 0 时只有一个交点，Δ 小于 0 时没有交点",
+      "level": "core"
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n3",
+      "rel": "implies",
+      "text": "系数 c 是图像与 y 轴交点的纵坐标，因为 x = 0 时 y 等于 c",
+      "level": "core"
+    },
+    {
+      "id": "e5",
+      "from": "n5",
+      "to": "n1",
+      "rel": "property",
+      "text": "抛物线关于对称轴 x = −b/(2a) 左右对称，到对称轴距离相等的两点函数值相等",
+      "level": "minor"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "edge": "e1",
+      "wrong": "a 越大，抛物线开口越宽",
+      "why": "把\"陡\"和\"宽\"弄反了"
+    },
+    {
+      "id": "m2",
+      "edge": "e3",
+      "wrong": "Δ 等于 0 说明图像与 x 轴没有交点",
+      "why": "把\"一个交点\"当成\"没有\""
+    },
+    {
+      "id": "m3",
+      "edge": "e2",
+      "wrong": "二次函数的顶点总是在 y 轴上",
+      "why": "只记住了 y = ax² 的情形"
+    },
+    {
+      "id": "m4",
+      "edge": "e1",
+      "wrong": "a 小于 0 时抛物线开口向上",
+      "why": "把 a 的符号和开口方向记反"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "q": "y = −2x² + 3 的开口方向是？",
+      "options": [
+        "向上",
+        "向下",
+        "向左"
+      ],
+      "answer": "向下",
+      "needs": [
+        "e1"
+      ],
+      "traps": {
+        "m4": "向上"
+      },
+      "explain": "a = −2 小于 0，开口向下。"
+    },
+    {
+      "type": "judge",
+      "q": "y = 3x² 比 y = x² 的开口更宽。",
+      "answer": "错",
+      "needs": [
+        "e1"
+      ],
+      "traps": {
+        "m1": "对"
+      },
+      "explain": "|a| 越大开口越窄。"
+    },
+    {
+      "type": "choice",
+      "q": "y = x² − 4x + 4 与 x 轴有几个交点？",
+      "options": [
+        "0 个",
+        "1 个",
+        "2 个"
+      ],
+      "answer": "1 个",
+      "needs": [
+        "e3"
+      ],
+      "traps": {
+        "m2": "0 个"
+      },
+      "explain": "Δ = 16 − 16 = 0，只有 1 个交点。"
+    },
+    {
+      "type": "choice",
+      "q": "y = x² − 6x + 5 的顶点横坐标是？",
+      "options": [
+        "3",
+        "−3",
+        "6"
+      ],
+      "answer": "3",
+      "needs": [
+        "e2"
+      ],
+      "traps": {},
+      "explain": "−b/(2a) = 6/2 = 3。"
+    },
+    {
+      "type": "choice",
+      "q": "y = x² + 2x − 3 与 y 轴交点的纵坐标是？",
+      "options": [
+        "−3",
+        "2",
+        "3"
+      ],
+      "answer": "−3",
+      "needs": [
+        "e4"
+      ],
+      "traps": {},
+      "explain": "x = 0 时 y = c = −3。"
+    },
+    {
+      "type": "judge",
+      "q": "y = x² + 1 与 x 轴有两个交点。",
+      "answer": "错",
+      "needs": [
+        "e3"
+      ],
+      "traps": {},
+      "explain": "Δ = −4 小于 0，没有交点。"
+    },
+    {
+      "type": "judge",
+      "q": "二次函数 y = x² − 2x 的顶点一定在 y 轴上。",
+      "answer": "错",
+      "needs": [
+        "e2"
+      ],
+      "traps": {
+        "m3": "对"
+      },
+      "explain": "顶点横坐标 −b/(2a) = 1，不在 y 轴上。"
+    }
+  ]
+}

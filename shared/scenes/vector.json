@@ -1,0 +1,103 @@
+[
+  {
+    "id": "vec-dot",
+    "kind": "bars",
+    "title": "数量积：两种算法",
+    "edges": [
+      "e2",
+      "e4"
+    ],
+    "prompt": "a = (3, 4)，b = (2, −1)。a·b、|a|、|b|、cosθ 各是多少？",
+    "takeaway": "a·b = 3×2 + 4×(−1) = 2；|a| = 5，|b| ≈ 2.24；cosθ = 2 ÷ (5 × 2.24) ≈ 0.18，夹角约为 80°。",
+    "spec": {
+      "unit": "",
+      "max": 5.5,
+      "bars": [
+        {
+          "label": "a·b",
+          "v": 2,
+          "color": "#FF5B24"
+        },
+        {
+          "label": "|a|",
+          "v": 5,
+          "color": "#2F5BEA"
+        },
+        {
+          "label": "|b|",
+          "v": 2.24,
+          "color": "#17A673"
+        },
+        {
+          "label": "cosθ",
+          "v": 0.18,
+          "color": "#7B5CFF"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vec-sum",
+    "kind": "bars",
+    "title": "垂直时数量积为零",
+    "edges": [
+      "e1",
+      "e3"
+    ],
+    "prompt": "a = (3, 0)，b = (0, 4)。|a + b|、|a − b|、a·b 各是多少？",
+    "takeaway": "|a + b| = |a − b| = 5（平行四边形是矩形，两条对角线相等）；a·b = 3×0 + 0×4 = 0，所以 a ⊥ b。",
+    "spec": {
+      "unit": "",
+      "max": 5.5,
+      "bars": [
+        {
+          "label": "|a + b|",
+          "v": 5,
+          "color": "#2F5BEA"
+        },
+        {
+          "label": "|a − b|",
+          "v": 5,
+          "color": "#7B5CFF"
+        },
+        {
+          "label": "a·b",
+          "v": 0,
+          "color": "#C9CFDA"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vec-proj",
+    "kind": "bars",
+    "title": "投影：夹角钝，投影反向",
+    "edges": [
+      "e5",
+      "e3"
+    ],
+    "prompt": "a = (3, 4)，b = (2, −1)。a 在 b 上的投影向量长度是多少？和 b 同向吗？",
+    "takeaway": "投影向量为 (a·b/|b|²)·b = (2/5)(2, −1) = (0.8, −0.4)，长度约 0.89，与 b 同向（夹角是锐角）。",
+    "spec": {
+      "unit": "",
+      "max": 5.5,
+      "bars": [
+        {
+          "label": "投影长度",
+          "v": 0.89,
+          "color": "#FF5B24"
+        },
+        {
+          "label": "|a|",
+          "v": 5,
+          "color": "#2F5BEA"
+        },
+        {
+          "label": "|b|",
+          "v": 2.24,
+          "color": "#17A673"
+        }
+      ]
+    }
+  }
+]
