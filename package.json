@@ -1,0 +1,40 @@
+{
+  "name": "zhixue-dali",
+  "private": true,
+  "version": "1.0.0",
+  "description": "智学达理：K12 理科模型化学习平台（虚拟实验室 + 解题模型 + AI 小理老师）",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"vite\" \"node --env-file-if-exists=.env --watch server/index.js\"",
+    "build": "tsc -b && vite build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "typecheck": "tsc -b",
+    "test": "node --test test/brain.test.js test/models.test.js test/studio.test.js test/studio-thermal2.test.js test/studio-mechanics.test.js test/studio-mechanics2.test.js test/studio-circuit.test.js test/studio-optics.test.js test/studio-chem.test.js test/studio-chem-metal.test.js test/studio-bio-microscope.test.js test/studio-bio-enzyme.test.js test/studio-bio-plant.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/noto-sans-sc": "^5.3.1",
+    "@mediapipe/tasks-vision": "^1.3.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

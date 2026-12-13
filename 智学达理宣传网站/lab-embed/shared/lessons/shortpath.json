@@ -1,0 +1,168 @@
+{
+  "summary": "A、B 在直线 l 同侧时，作 B 关于 l 的对称点 B′，则 PA + PB = PA + PB′ ≥ AB′，当 P 是 AB′ 与 l 的交点时取最小值。A、B 在异侧时直接连 AB。",
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "rule",
+      "label": "轴对称",
+      "text": "对称点连线被对称轴垂直平分，到对称轴上任意一点的距离相等",
+      "level": "core"
+    },
+    {
+      "id": "n2",
+      "kind": "rule",
+      "label": "最短路径",
+      "text": "同侧两点到直线上一点距离之和最小的问题，用对称点化为异侧",
+      "level": "core"
+    },
+    {
+      "id": "n3",
+      "kind": "rule",
+      "label": "异侧",
+      "text": "A、B 在直线异侧时，直接连 AB，与直线的交点就是所求点",
+      "level": "core"
+    },
+    {
+      "id": "n4",
+      "kind": "step",
+      "label": "造桥选址",
+      "text": "把 A 沿垂直河岸方向平移桥宽，再连接",
+      "level": "minor"
+    },
+    {
+      "id": "n5",
+      "kind": "rule",
+      "label": "三角形两边之和",
+      "text": "三角形两边之和大于第三边；两点之间线段最短",
+      "level": "core"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n5",
+      "to": "n2",
+      "rel": "implies",
+      "text": "两点之间线段最短：PA + PB′ ≥ AB′，当 P 在线段 AB′ 上时取等号",
+      "level": "core"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n2",
+      "rel": "implies",
+      "text": "作 B 关于 l 的对称点 B′，则 PB = PB′，所以 PA + PB = PA + PB′ ≥ AB′",
+      "level": "core"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n1",
+      "rel": "property",
+      "text": "P 取 AB′ 与 l 的交点时 PA + PB 最小，最小值等于 AB′；取中点或垂足都不是最小",
+      "level": "core"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n2",
+      "rel": "property",
+      "text": "A、B 在 l 异侧时，直接连 AB，AB 与 l 的交点就是使 PA + PB 最小的点",
+      "level": "core"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n1",
+      "rel": "sequence",
+      "text": "造桥选址：桥垂直于河岸，先把 A 沿垂直河岸方向平移桥宽 d 到 A′，再连 A′B",
+      "level": "minor"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "edge": "e3",
+      "wrong": "取 AB 的中点或 A 到 l 的垂足就是最短点",
+      "why": "把「最近」误当成「距离之和最小」"
+    },
+    {
+      "id": "m2",
+      "edge": "e2",
+      "wrong": "对称点应该作在 A 上",
+      "why": "要作的是 B 关于直线 l 的对称点 B′"
+    },
+    {
+      "id": "m3",
+      "edge": "e1",
+      "wrong": "折线比线段短",
+      "why": "两点之间线段最短"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "judge",
+      "q": "A、B 在直线 l 同侧，作 B 关于 l 的对称点 B′，则对 l 上任意一点 P，PB = PB′。",
+      "answer": "对",
+      "needs": [
+        "e2"
+      ],
+      "traps": {
+        "m2": "错"
+      },
+      "explain": "l 是 BB′ 的垂直平分线。"
+    },
+    {
+      "type": "choice",
+      "q": "A(0, 2)、B(6, 4)，P 在 x 轴上。PA + PB 最小时 P 的横坐标是多少？",
+      "options": [
+        "2",
+        "3",
+        "6"
+      ],
+      "answer": "2",
+      "needs": [
+        "e3"
+      ],
+      "traps": {
+        "m1": "3"
+      },
+      "explain": "B′(6, −4)，AB′ 与 x 轴交于 (2, 0)。"
+    },
+    {
+      "type": "choice",
+      "q": "上题中 PA + PB 的最小值是多少？",
+      "options": [
+        "6√2",
+        "6",
+        "8"
+      ],
+      "answer": "6√2",
+      "needs": [
+        "e1"
+      ],
+      "traps": {},
+      "explain": "最小值等于 AB′ = √(36 + 36) = 6√2。"
+    },
+    {
+      "type": "judge",
+      "q": "A、B 在直线 l 的异侧时，使 PA + PB 最小的点就是 AB 与 l 的交点。",
+      "answer": "对",
+      "needs": [
+        "e4"
+      ],
+      "traps": {},
+      "explain": "直接连 AB，两点之间线段最短。"
+    },
+    {
+      "type": "judge",
+      "q": "造桥选址问题中，桥要垂直于河岸，可以直接把 A 平移桥宽后再连接。",
+      "answer": "对",
+      "needs": [
+        "e4"
+      ],
+      "traps": {},
+      "explain": "把 A 沿垂直河岸方向平移桥宽 d，再连 A′B。"
+    }
+  ]
+}

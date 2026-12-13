@@ -1,0 +1,193 @@
+{
+  "summary": "在单位圆上，角 θ 的终边与圆交点的横坐标是 cosθ，纵坐标是 sinθ，tanθ = sinθ / cosθ。三角函数值的正负由象限决定，且 sin²θ + cos²θ = 1。",
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "concept",
+      "label": "单位圆",
+      "text": "半径为 1 的圆，圆心在原点",
+      "level": "core"
+    },
+    {
+      "id": "n2",
+      "kind": "concept",
+      "label": "正弦与余弦",
+      "text": "终边与单位圆交点的纵坐标是 sinθ，横坐标是 cosθ",
+      "level": "core"
+    },
+    {
+      "id": "n3",
+      "kind": "rule",
+      "label": "平方关系",
+      "text": "sin²θ + cos²θ = 1",
+      "level": "core"
+    },
+    {
+      "id": "n4",
+      "kind": "rule",
+      "label": "象限符号",
+      "text": "各象限里 sin、cos、tan 的正负",
+      "level": "core"
+    },
+    {
+      "id": "n5",
+      "kind": "concept",
+      "label": "正切",
+      "text": "tanθ = sinθ / cosθ，cosθ = 0 时无意义",
+      "level": "minor"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "rel": "defines",
+      "text": "单位圆上角 θ 的终边与圆的交点坐标是 (cosθ, sinθ)，横坐标是余弦，纵坐标是正弦",
+      "level": "core"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "rel": "implies",
+      "text": "交点在单位圆上，所以横坐标与纵坐标的平方和等于 1，即 sin²θ + cos²θ = 1",
+      "level": "core"
+    },
+    {
+      "id": "e3",
+      "from": "n4",
+      "to": "n2",
+      "rel": "property",
+      "text": "第二象限里 sin 为正、cos 为负，第三象限里 sin 和 cos 都为负，第四象限里 sin 为负、cos 为正",
+      "level": "core"
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n1",
+      "rel": "property",
+      "text": "sinθ 和 cosθ 的取值范围都是 −1 到 1，因为交点在半径为 1 的圆上",
+      "level": "core"
+    },
+    {
+      "id": "e5",
+      "from": "n5",
+      "to": "n2",
+      "rel": "defines",
+      "text": "正切 tanθ 等于 sinθ 除以 cosθ，终边在 y 轴上（cosθ = 0）时 tanθ 没有意义",
+      "level": "minor"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "edge": "e1",
+      "wrong": "sinθ 是交点的横坐标",
+      "why": "把正弦和余弦的坐标对应记反"
+    },
+    {
+      "id": "m2",
+      "edge": "e4",
+      "wrong": "sinθ 的值可以大于 1，比如 sin 某个角等于 2",
+      "why": "忘了单位圆半径是 1"
+    },
+    {
+      "id": "m3",
+      "edge": "e3",
+      "wrong": "第二象限里 sin 和 cos 都是正数",
+      "why": "只记住了第一象限"
+    },
+    {
+      "id": "m4",
+      "edge": "e2",
+      "wrong": "sinθ + cosθ = 1",
+      "why": "把平方和写成了和"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "judge",
+      "q": "单位圆上角 θ 终边的交点，纵坐标是 sinθ。",
+      "answer": "对",
+      "needs": [
+        "e1"
+      ],
+      "traps": {
+        "m1": "错"
+      },
+      "explain": "(cosθ, sinθ)，纵坐标是正弦。"
+    },
+    {
+      "type": "choice",
+      "q": "sin30° = 1/2，那么 cos²30° 等于多少？",
+      "options": [
+        "3/4",
+        "1/2",
+        "1/4"
+      ],
+      "answer": "3/4",
+      "needs": [
+        "e2"
+      ],
+      "traps": {
+        "m4": "1/2"
+      },
+      "explain": "1 − 1/4 = 3/4。"
+    },
+    {
+      "type": "choice",
+      "q": "120° 角的终边在第几象限，此时 cos 的符号是？",
+      "options": [
+        "第二象限，负",
+        "第二象限，正",
+        "第一象限，正"
+      ],
+      "answer": "第二象限，负",
+      "needs": [
+        "e3"
+      ],
+      "traps": {
+        "m3": "第二象限，正"
+      },
+      "explain": "第二象限横坐标为负，所以 cos 为负。"
+    },
+    {
+      "type": "judge",
+      "q": "存在一个角 θ，使得 sinθ = 2。",
+      "answer": "错",
+      "needs": [
+        "e4"
+      ],
+      "traps": {
+        "m2": "对"
+      },
+      "explain": "单位圆上纵坐标最大是 1。"
+    },
+    {
+      "type": "choice",
+      "q": "θ = 90° 时，下列哪个没有意义？",
+      "options": [
+        "tanθ",
+        "sinθ",
+        "cosθ"
+      ],
+      "answer": "tanθ",
+      "needs": [
+        "e5"
+      ],
+      "traps": {},
+      "explain": "cos90° = 0，tan 的分母为 0。"
+    },
+    {
+      "type": "judge",
+      "q": "sin²θ + cos²θ 对任何角 θ 都等于 1。",
+      "answer": "对",
+      "needs": [
+        "e2"
+      ],
+      "traps": {},
+      "explain": "这是由单位圆得到的平方关系。"
+    }
+  ]
+}

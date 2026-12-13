@@ -1,0 +1,171 @@
+{
+  "summary": "正弦定理 a/sinA = b/sinB = c/sinC = 2R；余弦定理 a² = b² + c² − 2bc·cosA。已知两边和其中一边的对角时解可能有两个：锐角 A 时 a < b·sinA 无解，a = b·sinA 或 a ≥ b 一解，b·sinA < a < b 两解。",
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "rule",
+      "label": "正弦定理",
+      "text": "a/sinA = b/sinB = c/sinC = 2R",
+      "level": "core"
+    },
+    {
+      "id": "n2",
+      "kind": "rule",
+      "label": "余弦定理",
+      "text": "a² = b² + c² − 2bc·cosA",
+      "level": "core"
+    },
+    {
+      "id": "n3",
+      "kind": "rule",
+      "label": "解的个数",
+      "text": "已知两边及其中一边的对角，解可能有一解、两解或无解",
+      "level": "core"
+    },
+    {
+      "id": "n4",
+      "kind": "rule",
+      "label": "面积公式",
+      "text": "S = ½ab·sinC",
+      "level": "core"
+    },
+    {
+      "id": "n5",
+      "kind": "fact",
+      "label": "大边对大角",
+      "text": "三角形中大边所对的角大；由 sinB 求 B 时要考虑钝角解",
+      "level": "core"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n3",
+      "rel": "implies",
+      "text": "已知 a、b 和角 A：A 为锐角时，a < b·sinA 无解，a = b·sinA 或 a ≥ b 一解，b·sinA < a < b 两解",
+      "level": "core"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "rel": "property",
+      "text": "已知两边及夹角或已知三边时，用余弦定理，解是唯一的",
+      "level": "core"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "rel": "implies",
+      "text": "三角形面积 S = ½ab·sinC，已知两边及夹角就能求面积",
+      "level": "core"
+    },
+    {
+      "id": "e4",
+      "from": "n5",
+      "to": "n1",
+      "rel": "property",
+      "text": "大边对大角：由 sinB 求 B 时，若 b 不是最大边，B 还可能是钝角，要用大边对大角检验",
+      "level": "core"
+    },
+    {
+      "id": "e5",
+      "from": "n2",
+      "to": "n4",
+      "rel": "sequence",
+      "text": "已知三边时先用余弦定理求出角，再用 S = ½ab·sinC 求面积",
+      "level": "minor"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "edge": "e1",
+      "wrong": "由 sinB 求 B 时只有一个解",
+      "why": "sinB = sin(180° − B)，B 还可能是钝角"
+    },
+    {
+      "id": "m2",
+      "edge": "e2",
+      "wrong": "余弦定理里的角随便用哪一个",
+      "why": "a² = b² + c² − 2bc·cosA 中的 A 必须是边 a 所对的角"
+    },
+    {
+      "id": "m3",
+      "edge": "e4",
+      "wrong": "较小的边所对的角可以是钝角",
+      "why": "钝角所对的边一定是最大的边"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "judge",
+      "q": "在三角形中，已知 a、b 和锐角 A，当 b·sinA < a < b 时，有两个解。",
+      "answer": "对",
+      "needs": [
+        "e1"
+      ],
+      "traps": {
+        "m1": "错"
+      },
+      "explain": "以 C 为圆心、a 为半径的圆弧与射线有两个交点。"
+    },
+    {
+      "type": "choice",
+      "q": "b = 3，c = 5，A = 120°，求边 a。",
+      "options": [
+        "7",
+        "4",
+        "√34"
+      ],
+      "answer": "7",
+      "needs": [
+        "e2"
+      ],
+      "traps": {
+        "m2": "4"
+      },
+      "explain": "a² = 9 + 25 − 2×3×5×cos120° = 34 + 15 = 49，a = 7。"
+    },
+    {
+      "type": "choice",
+      "q": "b = 3，c = 5，A = 120°，三角形面积是多少？",
+      "options": [
+        "6.5",
+        "7.5",
+        "15"
+      ],
+      "answer": "6.5",
+      "needs": [
+        "e3"
+      ],
+      "traps": {},
+      "explain": "S = ½ × 3 × 5 × sin120° ≈ 6.5。"
+    },
+    {
+      "type": "judge",
+      "q": "三角形中最大的边所对的角一定是钝角。",
+      "answer": "错",
+      "needs": [
+        "e4"
+      ],
+      "traps": {
+        "m3": "对"
+      },
+      "explain": "最大边所对的角最大，但不一定是钝角。"
+    },
+    {
+      "type": "judge",
+      "q": "已知三边求面积，可以先用余弦定理求出一个角，再用 S = ½ab·sinC。",
+      "answer": "对",
+      "needs": [
+        "e2",
+        "e3"
+      ],
+      "traps": {},
+      "explain": "先用余弦定理求角，再用面积公式。"
+    }
+  ]
+}

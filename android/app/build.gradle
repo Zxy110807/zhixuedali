@@ -1,0 +1,61 @@
+plugins { id 'com.android.application' }
+
+// 签名信息放在 android/keystore.properties 里（这个文件不要提交到代码库）。
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) keystoreProps.load(keystorePropsFile.newInputStream())
+def hasKeystore = keystoreProps.containsKey('storeFile')
+
+android {
+    namespace 'com.zhixuedali.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.zhixuedali.app'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+        // 只在调试手机上用：-PdevUrl=http://10.0.2.2:5174 让安装包直接打开电脑上的开发服务器。
+        buildConfigField 'String', 'DEV_URL', "\"${project.findProperty('devUrl') ?: ''}\""
+    }
+
+    signingConfigs {
+        release {
+            if (hasKeystore) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures { buildConfig true }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/webAssets')
+    lint { abortOnError false }
+}
+
+// 把打包好的网页放进安装包：默认用上级的 dist/，也可以 -PwebRoot=<目录> 换成别的一份。
+def webRoot = project.findProperty('webRoot') ?: '../../dist'
+def syncWebAssets = tasks.register('syncWebAssets', Sync) {
+    from(webRoot) {
+        // 手势操控要用的大模型（30 MB 的 wasm + 2 MB 权重）只在电脑上用，手机端不打包。
+        exclude 'mediapipe/**', 'models/**'
+    }
+    into layout.buildDirectory.dir('generated/webAssets')
+}
+tasks.named('preBuild').configure { dependsOn syncWebAssets }

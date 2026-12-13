@@ -1,0 +1,87 @@
+[
+  {
+    "id": "incline-static",
+    "kind": "forces",
+    "title": "物块静止在斜面上",
+    "edges": [
+      "e1",
+      "e2",
+      "e3"
+    ],
+    "prompt": "把重力拆成沿斜面和垂直斜面两个分力（虚线）。哪个分力和摩擦力抵消？哪个和支持力抵消？",
+    "takeaway": "mg·sin20° ≈ 6.8 N，被静摩擦力抵消；mg·cos20° ≈ 18.8 N，被支持力抵消。最大静摩擦 μ·mg·cos20° ≈ 9.4 N，比下滑分力大，所以滑不动。",
+    "spec": {
+      "type": "incline",
+      "angle": 20,
+      "mass": 2,
+      "mu": 0.5,
+      "g": 10
+    }
+  },
+  {
+    "id": "incline-slide",
+    "kind": "forces",
+    "title": "倾角变大，物块滑下来",
+    "edges": [
+      "e4",
+      "e5"
+    ],
+    "prompt": "倾角增大到 37°。下滑分力和最大静摩擦谁更大？物块会怎样？",
+    "takeaway": "mg·sin37° = 12 N（下滑分力），mg·cos37° = 16 N（被支持力抵消），最大静摩擦 μ·mg·cos37° = 8 N。12 N 大于 8 N，物块下滑，合力 4 N，a = g(sinθ − μcosθ) = 2 m/s²。",
+    "spec": {
+      "type": "incline",
+      "angle": 37,
+      "mass": 2,
+      "mu": 0.5,
+      "g": 10
+    }
+  },
+  {
+    "id": "incline-plot",
+    "kind": "plot",
+    "title": "倾角越大，谁增谁减",
+    "edges": [
+      "e1",
+      "e4",
+      "e5"
+    ],
+    "prompt": "倾角增大时，橙线和蓝线各怎么变？两线交点之后会发生什么？",
+    "takeaway": "下滑分力 mg·sinθ 随倾角增大，最大静摩擦 μ·mg·cosθ 随倾角减小。交点约 26.6°（tanθ = μ），超过它物块就下滑。",
+    "spec": {
+      "x": [
+        0,
+        90,
+        "倾角 θ (°)"
+      ],
+      "y": [
+        0,
+        20,
+        "力 (N)"
+      ],
+      "curves": [
+        {
+          "label": "下滑分力 mg·sinθ",
+          "color": "#FF5B24",
+          "fn": {
+            "t": "sin",
+            "a": 20
+          }
+        },
+        {
+          "label": "最大静摩擦 μ·mg·cosθ",
+          "color": "#2F5BEA",
+          "fn": {
+            "t": "cos",
+            "a": 10
+          }
+        }
+      ],
+      "vlines": [
+        [
+          26.6,
+          "交点"
+        ]
+      ]
+    }
+  }
+]

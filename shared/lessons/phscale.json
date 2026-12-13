@@ -1,0 +1,201 @@
+{
+  "summary": "pH = −lg[H⁺]，pH 每差 1，氢离子浓度差 10 倍。25 ℃ 时 [H⁺][OH⁻] = 10⁻¹⁴。酸稀释后 pH 增大，但只会无限趋近 7，不会超过 7。",
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "concept",
+      "label": "pH",
+      "text": "氢离子浓度的负对数，pH = −lg[H⁺]",
+      "level": "core"
+    },
+    {
+      "id": "n2",
+      "kind": "rule",
+      "label": "水的离子积",
+      "text": "25 ℃ 时 [H⁺][OH⁻] = 10⁻¹⁴",
+      "level": "core"
+    },
+    {
+      "id": "n3",
+      "kind": "concept",
+      "label": "酸碱性判断",
+      "text": "25 ℃ 时 pH < 7 酸性，pH = 7 中性，pH > 7 碱性",
+      "level": "core"
+    },
+    {
+      "id": "n4",
+      "kind": "rule",
+      "label": "酸的稀释规律",
+      "text": "酸稀释后 pH 增大，趋近 7 而不会超过 7",
+      "level": "core"
+    },
+    {
+      "id": "n5",
+      "kind": "rule",
+      "label": "碱的稀释规律",
+      "text": "碱稀释后 pH 减小，趋近 7 而不会低于 7",
+      "level": "minor"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n1",
+      "rel": "property",
+      "text": "pH 每减小 1，溶液中氢离子浓度增大到原来的 10 倍，pH 是对数刻度",
+      "level": "core"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n1",
+      "rel": "implies",
+      "text": "25 ℃ 时氢离子浓度和氢氧根离子浓度的乘积恒为 10⁻¹⁴，所以一个越大另一个越小",
+      "level": "core"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n2",
+      "rel": "property",
+      "text": "pH = 7 的溶液呈中性，是因为氢离子和氢氧根离子浓度相等，都是 10⁻⁷ mol/L，并不是没有离子",
+      "level": "core"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n1",
+      "rel": "implies",
+      "text": "强酸每稀释到原来的 10 倍，pH 增大 1，但无论稀释多少倍，pH 只会趋近 7，不会大于 7",
+      "level": "core"
+    },
+    {
+      "id": "e5",
+      "from": "n5",
+      "to": "n4",
+      "rel": "property",
+      "text": "碱溶液稀释时 pH 减小并趋近 7，不会小于 7",
+      "level": "minor"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "edge": "e1",
+      "wrong": "pH 从 3 变成 5，氢离子浓度变为原来的一半左右",
+      "why": "把 pH 当成了线性刻度"
+    },
+    {
+      "id": "m2",
+      "edge": "e4",
+      "wrong": "把酸无限稀释，pH 最终会超过 7 变成碱性",
+      "why": "忘了水自己电离出的 10⁻⁷ mol/L 氢离子"
+    },
+    {
+      "id": "m3",
+      "edge": "e3",
+      "wrong": "pH = 7 的中性溶液里没有氢离子和氢氧根离子",
+      "why": "把\"相等\"当成了\"没有\""
+    }
+  ],
+  "quiz": [
+    {
+      "type": "choice",
+      "q": "pH = 3 的溶液比 pH = 5 的溶液，氢离子浓度大多少倍？",
+      "options": [
+        "2 倍",
+        "10 倍",
+        "100 倍"
+      ],
+      "answer": "100 倍",
+      "needs": [
+        "e1"
+      ],
+      "traps": {
+        "m1": "2 倍"
+      },
+      "explain": "pH 差 2，浓度差 10² = 100 倍。"
+    },
+    {
+      "type": "choice",
+      "q": "25 ℃ 时，某溶液的 [H⁺] = 10⁻³ mol/L，则 [OH⁻] 是多少？",
+      "options": [
+        "10⁻³ mol/L",
+        "10⁻¹¹ mol/L",
+        "10⁻¹⁴ mol/L"
+      ],
+      "answer": "10⁻¹¹ mol/L",
+      "needs": [
+        "e2"
+      ],
+      "traps": {},
+      "explain": "10⁻¹⁴ ÷ 10⁻³ = 10⁻¹¹。"
+    },
+    {
+      "type": "judge",
+      "q": "25 ℃ 时，pH = 7 的溶液中没有氢离子，也没有氢氧根离子。",
+      "answer": "错",
+      "needs": [
+        "e3"
+      ],
+      "traps": {
+        "m3": "对"
+      },
+      "explain": "中性是两种离子浓度相等，都是 10⁻⁷ mol/L。"
+    },
+    {
+      "type": "judge",
+      "q": "pH = 6 的盐酸稀释 1000 倍后，pH 可以变成 9。",
+      "answer": "错",
+      "needs": [
+        "e4"
+      ],
+      "traps": {
+        "m2": "对"
+      },
+      "explain": "酸稀释只会趋近 7，不会超过 7。"
+    },
+    {
+      "type": "choice",
+      "q": "pH = 2 的盐酸稀释到原来的 100 倍，pH 约为多少？",
+      "options": [
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "4",
+      "needs": [
+        "e1",
+        "e4"
+      ],
+      "traps": {},
+      "explain": "稀释 100 倍，pH 增大 2。"
+    },
+    {
+      "type": "choice",
+      "q": "25 ℃ 时，pH = 9 的溶液呈什么性？",
+      "options": [
+        "酸性",
+        "中性",
+        "碱性"
+      ],
+      "answer": "碱性",
+      "needs": [
+        "e3"
+      ],
+      "traps": {},
+      "explain": "pH 大于 7 呈碱性。"
+    },
+    {
+      "type": "judge",
+      "q": "pH = 11 的氢氧化钠溶液无限稀释，pH 会降到 7 以下。",
+      "answer": "错",
+      "needs": [
+        "e5"
+      ],
+      "traps": {},
+      "explain": "碱稀释只会趋近 7，不会小于 7。"
+    }
+  ]
+}

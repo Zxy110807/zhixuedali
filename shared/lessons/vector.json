@@ -1,0 +1,171 @@
+{
+  "summary": "a·b = |a||b|cosθ = x₁x₂ + y₁y₂；a 在 b 上的投影向量为 (a·b/|b|²)·b。a·b = 0 ⇔ a ⊥ b（非零向量），x₁y₂ − x₂y₁ = 0 ⇔ a ∥ b。a·b > 0 时夹角为锐角或 0。",
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "rule",
+      "label": "向量的加减",
+      "text": "平行四边形法则和三角形法则",
+      "level": "core"
+    },
+    {
+      "id": "n2",
+      "kind": "rule",
+      "label": "数量积",
+      "text": "a·b = |a||b|cosθ = x₁x₂ + y₁y₂",
+      "level": "core"
+    },
+    {
+      "id": "n3",
+      "kind": "rule",
+      "label": "投影向量",
+      "text": "a 在 b 上的投影向量为 (a·b/|b|²)·b",
+      "level": "core"
+    },
+    {
+      "id": "n4",
+      "kind": "rule",
+      "label": "垂直与平行",
+      "text": "a·b = 0 ⇔ a ⊥ b；x₁y₂ − x₂y₁ = 0 ⇔ a ∥ b",
+      "level": "core"
+    },
+    {
+      "id": "n5",
+      "kind": "rule",
+      "label": "夹角",
+      "text": "cosθ = a·b/(|a||b|)，θ ∈ [0, π]",
+      "level": "core"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "rel": "implies",
+      "text": "平行四边形法则：以 a、b 为邻边的平行四边形的对角线是 a + b；a − b 是从 b 的终点指向 a 的终点的向量",
+      "level": "core"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "rel": "implies",
+      "text": "a·b = |a||b|cosθ = x₁x₂ + y₁y₂；a 在 b 上的投影向量是 (a·b/|b|²)·b，夹角为钝角时与 b 反向",
+      "level": "core"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n4",
+      "rel": "property",
+      "text": "a·b = 0 ⇔ a ⊥ b（非零向量）；x₁y₂ − x₂y₁ = 0 ⇔ a ∥ b",
+      "level": "core"
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n5",
+      "rel": "property",
+      "text": "cosθ = a·b/(|a||b|)：a·b > 0 时 θ 为锐角或 0，a·b < 0 时 θ 为钝角或 π",
+      "level": "core"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n2",
+      "rel": "sequence",
+      "text": "投影向量的长度 |a|cosθ：θ 为锐角时与 b 同向，钝角时反向，直角时为零向量",
+      "level": "minor"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "m1",
+      "edge": "e4",
+      "wrong": "a·b > 0 就说明夹角是锐角",
+      "why": "θ = 0 时 a·b > 0，但夹角不是锐角"
+    },
+    {
+      "id": "m2",
+      "edge": "e3",
+      "wrong": "由 a·b = a·c 可以推出 b = c",
+      "why": "b 和 c 在 a 上的投影相同时，a·b = a·c，但 b ≠ c"
+    },
+    {
+      "id": "m3",
+      "edge": "e2",
+      "wrong": "向量 AB 与 BC 的夹角就是角 B",
+      "why": "向量 AB 与 BC 的夹角是 180° − B"
+    }
+  ],
+  "quiz": [
+    {
+      "type": "judge",
+      "q": "a = (3, 4)，b = (2, −1)，则 a·b = 2。",
+      "answer": "对",
+      "needs": [
+        "e2"
+      ],
+      "traps": {},
+      "explain": "a·b = 3×2 + 4×(−1) = 2。"
+    },
+    {
+      "type": "choice",
+      "q": "非零向量 a、b 满足 a·b = 0，则 a 与 b 的关系是？",
+      "options": [
+        "垂直",
+        "平行",
+        "同向"
+      ],
+      "answer": "垂直",
+      "needs": [
+        "e3"
+      ],
+      "traps": {},
+      "explain": "数量积为零，夹角为 90°。"
+    },
+    {
+      "type": "choice",
+      "q": "a·b > 0 时，a 与 b 的夹角一定是锐角吗？",
+      "options": [
+        "不一定，还可能是 0",
+        "一定是锐角",
+        "一定是钝角"
+      ],
+      "answer": "不一定，还可能是 0",
+      "needs": [
+        "e4"
+      ],
+      "traps": {
+        "m1": "一定是锐角"
+      },
+      "explain": "同向时 θ = 0，a·b > 0。"
+    },
+    {
+      "type": "choice",
+      "q": "a = (3, 4) 在 b = (2, −1) 上的投影向量的坐标是？",
+      "options": [
+        "(0.8, −0.4)",
+        "(2, −1)",
+        "(1.2, 1.6)"
+      ],
+      "answer": "(0.8, −0.4)",
+      "needs": [
+        "e2"
+      ],
+      "traps": {},
+      "explain": "(a·b/|b|²)·b = (2/5)·(2, −1) = (0.8, −0.4)。"
+    },
+    {
+      "type": "judge",
+      "q": "以 a、b 为邻边的平行四边形的对角线所表示的向量是 a + b。",
+      "answer": "对",
+      "needs": [
+        "e1"
+      ],
+      "traps": {},
+      "explain": "平行四边形法则。"
+    }
+  ]
+}

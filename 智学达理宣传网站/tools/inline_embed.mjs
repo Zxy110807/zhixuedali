@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const dist=new URL('../lab-embed/dist-embed/',import.meta.url);
+let html=await readFile(new URL('embed.html',dist),'utf8');
+const moduleTag=html.match(/<script\b[^>]*src="([^"]+)"[^>]*><\/script>/);
+const cssTag=html.match(/<link\b[^>]*href="([^"]+\.css)"[^>]*>/);
+if(!moduleTag||!cssTag)throw Error('Expected a compiled script and stylesheet');
+const js=await readFile(new URL(moduleTag[1],dist),'utf8');
+const css=(await readFile(new URL(cssTag[1],dist),'utf8')).replace(/,\s*url\([^)]*\)\s*format\(["']?woff["']?\)/g,'');
+html=html.replace(moduleTag[0],()=>`<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script>`).replace(cssTag[0],()=>`<style>${css}</style>`);
+const out=new URL('../智学达理-实验舱.html',import.meta.url);await writeFile(out,html);console.log('Standalone embed:',Buffer.byteLength(html),'bytes');if(Buffer.byteLength(html)>40000000)throw Error('Embed exceeds 40 MB');

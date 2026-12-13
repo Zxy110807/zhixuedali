@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN" data-zcode-design><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智学达理 · 实验舱</title><style>a[href="#/lab"],a[href="#/model"]{display:none!important}body{margin:0}#root{padding:clamp(10px,2vw,32px);max-width:1440px;margin:auto}</style></head><body><script>
+// Optional platform requests use guest-mode responses inside the standalone cabin.
+const platformFetch=window.fetch.bind(window);
+window.fetch=(input,init)=>{const url=new URL(input instanceof Request?input.url:String(input),location.href);const base=new URL('./api/',location.href);if(url.href.startsWith(base.href)){const key=url.href.slice(base.href.length);return Promise.resolve(Response.json(key==='me'?{user:null}:{},{status:['me','events'].includes(key)?200:503}));}return platformFetch(input,init)};
+</script><div id="root"></div><script type="module" src="./src/embed.tsx"></script></body></html>

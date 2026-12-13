@@ -1,0 +1,13 @@
+{
+  "name": "智学达理",
+  "short_name": "智学达理",
+  "description": "看得见的数学和物理，摸得着的化学和生物",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF4E0",
+  "theme_color": "#FFF4E0",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

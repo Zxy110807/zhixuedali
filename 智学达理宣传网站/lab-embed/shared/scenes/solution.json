@@ -1,0 +1,113 @@
+[
+  {
+    "id": "sol-errors",
+    "kind": "bars",
+    "title": "错误操作对浓度的影响",
+    "edges": [
+      "e2",
+      "e3",
+      "e4"
+    ],
+    "prompt": "以正确操作为 100%。俯视定容、仰视定容、没洗涤烧杯、容量瓶里有水，浓度各是多少？",
+    "takeaway": "俯视定容约 102%（偏高），仰视定容约 98%（偏低），没洗涤约 98%（偏低），容量瓶里有水仍是 100%（无影响）。判断时看 n 和 V 哪个变了。",
+    "spec": {
+      "unit": "%",
+      "max": 110,
+      "bars": [
+        {
+          "label": "俯视定容",
+          "v": 102,
+          "color": "#E2392B"
+        },
+        {
+          "label": "仰视定容",
+          "v": 98,
+          "color": "#2F5BEA"
+        },
+        {
+          "label": "没洗涤",
+          "v": 98,
+          "color": "#FF5B24"
+        },
+        {
+          "label": "容量瓶\n里有水",
+          "v": 100,
+          "color": "#17A673"
+        }
+      ]
+    }
+  },
+  {
+    "id": "sol-calc",
+    "kind": "plot",
+    "title": "质量和物质的量",
+    "edges": [
+      "e1"
+    ],
+    "prompt": "配制 250 mL 0.4 mol/L Na₂CO₃ 溶液，需要 10.6 g Na₂CO₃。质量加倍，物质的量怎么变？",
+    "takeaway": "n = m/M = m/106：10.6 g 是 0.1 mol，21.2 g 是 0.2 mol，质量加倍，物质的量也加倍。",
+    "spec": {
+      "x": [
+        0,
+        20,
+        "Na₂CO₃ 的质量 m (g)"
+      ],
+      "y": [
+        0,
+        0.2,
+        "物质的量 n (mol)"
+      ],
+      "curves": [
+        {
+          "label": "n = m / 106",
+          "color": "#2F5BEA",
+          "fn": {
+            "t": "lin",
+            "a": 0.009434,
+            "b": 0
+          }
+        }
+      ],
+      "legend": "left",
+      "marks": [
+        [
+          10.6,
+          0.1,
+          "10.6 g：0.1 mol"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "sol-ions",
+    "kind": "bars",
+    "title": "溶液里的离子",
+    "edges": [
+      "e1",
+      "e5"
+    ],
+    "prompt": "250 mL 0.4 mol/L Na₂CO₃ 溶液里，Na₂CO₃、Na⁺ 各是多少 mol？取出 50 mL 呢？",
+    "takeaway": "n(Na₂CO₃) = 0.4 × 0.25 = 0.1 mol，Na⁺ 是它的 2 倍，0.2 mol。取出 50 mL，浓度不变，含 Na₂CO₃ 0.02 mol。",
+    "spec": {
+      "unit": "mol",
+      "max": 0.25,
+      "bars": [
+        {
+          "label": "Na₂CO₃\n（250 mL）",
+          "v": 0.1,
+          "color": "#2F5BEA"
+        },
+        {
+          "label": "Na⁺\n（250 mL）",
+          "v": 0.2,
+          "color": "#FF5B24"
+        },
+        {
+          "label": "Na₂CO₃\n（50 mL）",
+          "v": 0.02,
+          "color": "#17A673"
+        }
+      ]
+    }
+  }
+]
